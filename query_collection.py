@@ -114,9 +114,7 @@ def pair_search(co_client: cohere.ClientV2, collection: chromadb.api.models.Coll
 
 
 # def extract_data()
-def get_all_pages(
-    co_client: cohere.ClientV2, collection: chromadb.api.models.Collection, queries: List[str], model: str, top_k: int = 5
-) -> List[Tuple[str, List[Tuple[int, ...]]]]:
+def get_all_pages(co_client: cohere.ClientV2, collection: chromadb.api.models.Collection, queries: List[str], model: str, top_k: int = 5) -> List[str]:
     r = pair_search(co_client, collection, queries, model, top_k)
     return [p for _, groups in r for grp in groups for p in grp]
 

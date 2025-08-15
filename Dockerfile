@@ -10,4 +10,4 @@ COPY . .
 
 EXPOSE 80
 
-CMD ["python", "src/api/index.py"]
+CMD ["streamlit", "run", "chat.py"]
